@@ -1,0 +1,28 @@
+{
+  "name": "Dr. Sayanta Thakur - Consultant Diabetologist & Endocrinologist",
+  "short_name": "Dr. Sayanta Thakur",
+  "description": "Expert Diabetes, CGM Sensor, Thyroid & Metabolic Care in Durgapur, West Bengal by Dr. Sayanta Thakur.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#9a3412",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

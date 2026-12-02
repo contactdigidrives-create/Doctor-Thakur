@@ -1,0 +1,12 @@
+# Robots.txt for Dr. Sayanta Thakur - Consultant Diabetologist & Endocrinologist
+# Official Website: https://drsayantathakur.com
+
+User-agent: *
+Allow: /
+
+# Disallow internal configuration paths
+Disallow: /*?*preview=
+Disallow: /assets/.aistudio/
+
+# Search Engine Sitemap
+Sitemap: https://drsayantathakur.com/sitemap.xml

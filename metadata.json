@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix  Dr. Sayanta Thakur -Fainal",
+  "description": "Official multi-page website of Dr. Sayanta Thakur, Consultant Diabetologist \u0026 Endocrinologist in West Bengal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

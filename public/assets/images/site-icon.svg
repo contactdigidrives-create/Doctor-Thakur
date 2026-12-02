@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="36" y="36" width="440" height="440" rx="100" ry="100" />
+    </clipPath>
+  </defs>
+
+  <!-- Background Squircle Badge -->
+  <rect x="36" y="36" width="440" height="440" rx="100" ry="100" fill="#faeae1" />
+
+  <g id="asclepius-symbol">
+    <!-- Central Staff -->
+    <!-- Staff Top Sphere -->
+    <circle cx="256" cy="158" r="17" fill="#9d3615" />
+    <!-- Vertical Rod -->
+    <rect x="245" y="158" width="22" height="215" rx="11" ry="11" fill="#9d3615" />
+
+    <!-- Coiled Serpent -->
+    <!-- Head & Upper loop -->
+    <!-- Snake Head (top-left) -->
+    <path d="M 215 162 C 185 162 178 185 186 200 C 193 214 218 216 238 206 C 248 201 254 185 244 172 C 236 163 225 162 215 162 Z" fill="#9d3615" />
+    <!-- White Eye Dot -->
+    <circle cx="206" cy="180" r="4.2" fill="#ffffff" />
+
+    <!-- First Loop: from head across staff to right -->
+    <path d="M 235 170 
+             C 260 166 295 168 316 182 
+             C 334 195 334 220 316 234 
+             C 298 248 268 246 250 248" 
+          fill="none" stroke="#9d3615" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Second Loop: across staff to the left -->
+    <path d="M 256 248
+             C 226 250 200 262 200 286 
+             C 200 310 230 326 256 328" 
+          fill="none" stroke="#9d3615" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Third Loop / Tail: from left across staff and wrapping base -->
+    <path d="M 252 328
+             C 272 330 280 342 274 356
+             C 268 368 250 374 238 368
+             C 230 364 225 352 226 342" 
+          fill="none" stroke="#9d3615" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+
+    <!-- Front Crossing overlay to achieve authentic 3D snake wrapping effect -->
+    <!-- Middle cross segment in front of staff -->
+    <path d="M 270 242 C 256 247 242 253 232 260" 
+          fill="none" stroke="#9d3615" stroke-width="26" stroke-linecap="round" />
+
+    <!-- Lower cross segment wrapping staff -->
+    <path d="M 240 332 C 252 336 265 344 270 354" 
+          fill="none" stroke="#9d3615" stroke-width="24" stroke-linecap="round" />
+  </g>
+</svg>

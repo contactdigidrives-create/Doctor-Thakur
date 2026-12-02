@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient consultation booking submitted via Appointments page or created by clinic staff.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique booking identifier matching the document ID.",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Patient full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Patient mobile number.",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Patient email address (optional).",
+          "maxLength": 160
+        },
+        "age": {
+          "type": "string",
+          "description": "Patient age in years.",
+          "minLength": 1,
+          "maxLength": 10
+        },
+        "gender": {
+          "type": "string",
+          "description": "Patient gender.",
+          "enum": ["Male", "Female", "Other"],
+          "maxLength": 20
+        },
+        "consultationType": {
+          "type": "string",
+          "description": "Selected consultation mode.",
+          "enum": ["In-Clinic", "Online Video"]
+        },
+        "service": {
+          "type": "string",
+          "description": "Requested clinical service.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "preferredDate": {
+          "type": "string",
+          "format": "date",
+          "description": "Requested appointment date (YYYY-MM-DD).",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "preferredTime": {
+          "type": "string",
+          "description": "Requested time slot.",
+          "minLength": 3,
+          "maxLength": 24
+        },
+        "patientType": {
+          "type": "string",
+          "description": "New or returning patient classification.",
+          "enum": ["New Patient", "Returning Patient"]
+        },
+        "referringDoctor": {
+          "type": "string",
+          "description": "Optional referring doctor or hospital.",
+          "maxLength": 160
+        },
+        "medications": {
+          "type": "string",
+          "description": "Optional list of current medications.",
+          "maxLength": 1000
+        },
+        "reportName": {
+          "type": "string",
+          "description": "Optional attached lab report filename.",
+          "maxLength": 200
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional clinical symptoms or notes.",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "description": "Booking workflow status.",
+          "enum": ["pending", "confirmed", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-verified creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-verified last update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "phone",
+        "email",
+        "age",
+        "gender",
+        "consultationType",
+        "service",
+        "preferredDate",
+        "preferredTime",
+        "patientType",
+        "status",
+        "createdAt"
+      ]
+    },
+    "PatientMessage": {
+      "title": "PatientMessage",
+      "description": "Inquiry submitted via the public Contact Us page for clinic staff follow-up.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique message identifier matching the document ID.",
+          "minLength": 4,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Sender full name.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "description": "Sender mobile number.",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Sender email address.",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "message": {
+          "type": "string",
+          "description": "Patient inquiry message text.",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "status": {
+          "type": "string",
+          "description": "Staff inbox triage state.",
+          "enum": ["unread", "replied", "archived"]
+        },
+        "staffNote": {
+          "type": "string",
+          "description": "Internal staff follow-up note.",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-verified creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server-verified last update timestamp."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "phone",
+        "email",
+        "message",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Clinic display profile, consultation preferences, and scheduling defaults managed by staff.",
+      "type": "object",
+      "properties": {
+        "doctorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "qualifications": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "clinicName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "workspaceSubtitle": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "email": { "type": "string", "format": "email", "minLength": 5, "maxLength": 160 },
+        "hoursLabel": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "consultationFee": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "slotDurationMinutes": { "type": "number" },
+        "allowInClinic": { "type": "boolean" },
+        "allowOnlineVideo": { "type": "boolean" },
+        "autoConfirmNew": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "doctorName",
+        "qualifications",
+        "clinicName",
+        "workspaceSubtitle",
+        "address",
+        "phone",
+        "email",
+        "hoursLabel",
+        "consultationFee",
+        "slotDurationMinutes",
+        "allowInClinic",
+        "allowOnlineVideo",
+        "autoConfirmNew"
+      ]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Patient appointment requests and staff-scheduled consultations."
+    },
+    "/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/PatientMessage" },
+      "description": "Contact Us inquiries submitted by patients and visitors."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Clinic configuration document managed exclusively by authorized staff."
+    }
+  }
+}
